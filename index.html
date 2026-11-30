@@ -237,7 +237,9 @@
 
       .channels-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(3, auto);
+        grid-auto-flow: column;
         gap: 12px;
       }
 
@@ -246,10 +248,10 @@
         border: 1px solid var(--border);
         border-left: 5px solid var(--ch-color, var(--accent));
         border-radius: var(--radius);
-        padding: 12px;
+        padding: 12px 14px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
       }
 
       .channel-card.disconnected {
@@ -275,20 +277,32 @@
       .ch-top {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
       }
 
       .ch-index {
         font-family: var(--font-mono);
         font-size: 0.78rem;
+        font-weight: 700;
         color: var(--muted);
         flex-shrink: 0;
+      }
+
+      .ch-mobile-title {
+        display: none;
+        flex: 1;
+        min-width: 0;
+        font-size: 0.94rem;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .ch-name-input {
         flex: 1;
         min-width: 0;
-        padding: 4px 7px !important;
+        padding: 4px 8px !important;
         font-size: 0.88rem !important;
         font-weight: 600;
       }
@@ -302,17 +316,50 @@
         flex-shrink: 0;
       }
 
-      .ch-temp-row {
+      .ch-status-pill {
+        font-size: 0.75rem;
+        font-family: var(--font-mono);
+        color: var(--muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .ch-status-pill.active {
+        color: var(--ok);
+      }
+
+      .ch-settings-toggle {
+        display: none;
+        padding: 4px 9px;
+        font-size: 0.78rem;
+        border-radius: 6px;
+        flex-shrink: 0;
+      }
+
+      .ch-settings-toggle.has-config {
+        border-color: rgba(88, 166, 255, 0.55);
+        color: var(--accent);
+      }
+
+      .ch-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .ch-temp-wrap {
         display: flex;
         align-items: baseline;
-        justify-content: space-between;
-        gap: 8px;
+        gap: 10px;
       }
 
       .ch-temp {
         font-family: var(--font-mono);
-        font-size: 1.75rem;
+        font-size: 1.8rem;
         font-weight: 700;
+        line-height: 1.1;
         color: var(--ch-color, var(--text));
       }
 
@@ -323,14 +370,16 @@
       }
 
       .ch-stats {
+        flex: 1;
+        min-width: 195px;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 4px;
         background: var(--surface-2);
         border-radius: 6px;
-        padding: 6px;
+        padding: 6px 8px;
         font-family: var(--font-mono);
-        font-size: 0.76rem;
+        font-size: 0.75rem;
         color: var(--muted);
         text-align: center;
       }
@@ -338,37 +387,132 @@
       .ch-stats strong {
         display: block;
         color: var(--text);
-        font-size: 0.82rem;
+        font-size: 0.84rem;
       }
 
-      .ch-limits {
+      .ch-settings {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+
+      .ch-mobile-meta {
+        display: none;
+      }
+
+      .ch-controls-row {
         display: grid;
-        grid-template-columns: 1fr 1fr auto;
-        gap: 6px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+        gap: 8px;
         align-items: center;
       }
 
-      .ch-limits input {
+      .ch-controls-row input[type='number'] {
         width: 100%;
-        padding: 4px 6px !important;
+        padding: 5px 7px !important;
         font-family: var(--font-mono);
         font-size: 0.8rem !important;
       }
 
-      .ch-bottom {
-        display: flex;
+      .ch-offset-label {
+        display: inline-flex;
         align-items: center;
-        justify-content: space-between;
         gap: 6px;
         font-size: 0.78rem;
         color: var(--muted);
+        white-space: nowrap;
       }
 
-      .ch-bottom input[type='number'] {
+      .ch-offset-label input[type='number'] {
         width: 66px;
-        padding: 3px 6px !important;
-        font-family: var(--font-mono);
-        font-size: 0.78rem !important;
+      }
+
+      @media (max-width: 767px) {
+        .channels-grid {
+          grid-template-columns: 1fr;
+          grid-template-rows: none;
+          grid-auto-flow: row;
+          gap: 8px;
+        }
+
+        .channel-card {
+          padding: 10px 12px;
+          gap: 8px;
+        }
+
+        .ch-desktop-only {
+          display: none !important;
+        }
+
+        .ch-mobile-title {
+          display: block;
+        }
+
+        .ch-settings-toggle {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .ch-main {
+          gap: 8px;
+          flex-wrap: nowrap;
+        }
+
+        .ch-temp {
+          font-size: 1.45rem;
+          white-space: nowrap;
+        }
+
+        .ch-stats {
+          min-width: 0;
+          padding: 5px 6px;
+          font-size: 0.7rem;
+        }
+
+        .ch-stats strong {
+          font-size: 0.78rem;
+        }
+
+        .ch-settings {
+          display: none;
+        }
+
+        .channel-card.settings-open .ch-settings {
+          display: flex;
+        }
+
+        .ch-mobile-meta {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .ch-mobile-identity {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .ch-mobile-status-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 0.78rem;
+          font-family: var(--font-mono);
+          color: var(--muted);
+        }
+
+        .ch-controls-row {
+          grid-template-columns: 1fr 1fr auto;
+        }
+
+        .ch-offset-label {
+          grid-column: 1 / -1;
+          justify-content: space-between;
+        }
       }
 
       .chart-section {
@@ -516,6 +660,7 @@
 
         <div class="controls">
           <button id="btnConnect" class="primary">Bluetooth verbinden</button>
+          <button id="btnSwitchDevice" hidden>Anderes Gerät</button>
           <button id="btnDisconnect" disabled>Trennen</button>
           <button id="btnPause">Pause: Aus</button>
           <button id="btnWakeLock">Display wach: Aus</button>
@@ -614,13 +759,20 @@
       const IBBQ_CHAR_WRITE_UUID = '0000fff5-0000-1000-8000-00805f9b34fb';
 
       const HANDSHAKE_BYTES = new Uint8Array([0x21, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01, 0xb8, 0x22, 0x00, 0x00, 0x00, 0x00, 0x00]);
+      const HANDPAIR_BYTES = new Uint8Array([0x21, 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01, 0x01, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00]);
       const CMD_UNIT_CELSIUS = new Uint8Array([0x02, 0x00, 0x00, 0x00, 0x00, 0x00]);
       const CMD_ENABLE_STREAM = new Uint8Array([0x0b, 0x01, 0x00, 0x00, 0x00, 0x00]);
+      const CMD_ENABLE_STREAM_ALT = new Uint8Array([0x0a, 0x01, 0x00, 0x00, 0x00, 0x00]);
       const CMD_BATTERY = new Uint8Array([0x08, 0x24, 0x00, 0x00, 0x00, 0x00]);
+      const CMD_BATTERY_ALT = new Uint8Array([0x08, 0x23, 0x00, 0x00, 0x00, 0x00]);
+      const CMD_TOGRILL_1 = new Uint8Array([0x55, 0xaa, 0x00, 0x03, 0xa0, 0x00, 0x00, 0x5c]);
+      const CMD_TOGRILL_2 = new Uint8Array([0x55, 0xaa, 0x00, 0x02, 0xa1, 0x00, 0x5c]);
 
       const DEFAULT_COLORS = ['#58a6ff', '#3fb950', '#f78166', '#d2a8ff', '#ffa657', '#79c0ff'];
       const STORAGE_KEY = 'ibbq_logger_state_v2_3';
       const SESSIONS_KEY = 'ibbq_logger_sessions_v2_3';
+      const LAST_DEVICE_KEY = 'ibbq_last_device_v1';
+      const BLE_OPTIONAL_SERVICES = [IBBQ_SERVICE_UUID, IBBQ_OPT_SERVICE_UUID, 0xfff0, 0xfff1, 0xffb0, 0xffe0, 0xffe5, 0xcee0, 0xae00, 0x180f, '1086fff0-3343-4817-8bb2-b32206336ce8', '6e400001-b5a3-f393-e0a9-e50e24dcca9e'];
       const MAX_POINTS = 5000;
       const MAX_RECONNECT_ATTEMPTS = 5;
 
@@ -639,6 +791,7 @@
           alarmActive: false,
           lastAlarmTime: 0,
           rawBuffer: [],
+          settingsOpen: false,
         })),
         points: [],
         markers: [],
@@ -654,13 +807,25 @@
 
       let bleDevice = null;
       let bleServer = null;
-      let notifyChar = null;
+      let notifyChars = [];
+      let activeNotifyCandidates = [];
       let writeChar = null;
+      let activeAuthChar = null;
+      let activeWriteChars = [];
       let manualDisconnect = false;
       let isConnecting = false;
       let reconnectAttempts = 0;
       let reconnectTimer = null;
       let batteryTimer = null;
+      let streamFallbackTimer = null;
+      let receivedTempData = false;
+      let postPairInFlight = false;
+      let tempSourceUuid = null;
+      let cloudBbqMode = false;
+      let cloudBbqTailMode = null;
+      let cloudAckCount = 0;
+      let cloudProbeMode = null;
+      const notifyLogCounts = new Map();
       let gattQueue = Promise.resolve();
       let wakeLockSentinel = null;
       let audioCtx = null;
@@ -673,6 +838,7 @@
         batteryBadge: document.getElementById('batteryBadge'),
         offlineBadge: document.getElementById('offlineBadge'),
         btnConnect: document.getElementById('btnConnect'),
+        btnSwitchDevice: document.getElementById('btnSwitchDevice'),
         btnDisconnect: document.getElementById('btnDisconnect'),
         btnPause: document.getElementById('btnPause'),
         btnWakeLock: document.getElementById('btnWakeLock'),
@@ -1029,85 +1195,122 @@
         }
       }
 
-      function renderChannels() {
+      const channelCardRefs = [];
+
+      function buildChannelCards() {
         el.channelsGrid.innerHTML = '';
-        el.chartLegend.innerHTML = '';
+        channelCardRefs.length = 0;
 
         state.channels.forEach((ch) => {
-          const stats = computeChannelStats(ch.index);
           const card = document.createElement('div');
-          card.className = `channel-card${ch.connected ? '' : ' disconnected'}${ch.alarmActive ? ' alarm' : ''}`;
-          card.style.setProperty('--ch-color', ch.color);
-
-          const tempDisplay = ch.latestTemp !== null ? `${ch.latestTemp.toFixed(1)} °C` : '--.- °C';
-          const rateDisplay = stats.ratePerHour !== null ? `${stats.ratePerHour >= 0 ? '+' : ''}${stats.ratePerHour.toFixed(1)} °C/h` : '-- °C/h';
+          card.className = 'channel-card';
 
           card.innerHTML = `
           <div class="ch-top">
             <span class="ch-index">CH${ch.index + 1}</span>
-            <input class="ch-name-input" type="text" value="${escapeAttr(ch.name)}" aria-label="Name Kanal ${ch.index + 1}" />
-            <input class="ch-color-input" type="color" value="${ch.color}" aria-label="Farbe Kanal ${ch.index + 1}" />
+            <span class="ch-mobile-title"></span>
+            <input class="ch-name-input ch-desktop-only" type="text" aria-label="Name Kanal ${ch.index + 1}" />
+            <input class="ch-color-input ch-desktop-only" type="color" aria-label="Farbe Kanal ${ch.index + 1}" />
+            <span class="ch-status-pill ch-desktop-only"></span>
+            <button type="button" class="ch-settings-toggle" aria-expanded="false">Einstellungen ▾</button>
           </div>
-          <div class="ch-temp-row">
-            <div class="ch-temp">${tempDisplay}</div>
-            <div class="ch-rate">${rateDisplay}</div>
+          <div class="ch-main">
+            <div class="ch-temp-wrap">
+              <div class="ch-temp">--.- °C</div>
+              <div class="ch-rate ch-desktop-only">-- °C/h</div>
+            </div>
+            <div class="ch-stats">
+              <div>Min<strong class="stat-min">--</strong></div>
+              <div>Max<strong class="stat-max">--</strong></div>
+              <div>Ø<strong class="stat-avg">--</strong></div>
+            </div>
           </div>
-          <div class="ch-stats">
-            <div>Min<strong>${stats.min}</strong></div>
-            <div>Max<strong>${stats.max}</strong></div>
-            <div>Ø<strong>${stats.avg}</strong></div>
-          </div>
-          <div class="ch-limits">
-            <input type="number" step="0.5" placeholder="Min °C" value="${escapeAttr(ch.minAlarm)}" aria-label="Min Alarm Kanal ${ch.index + 1}" />
-            <input type="number" step="0.5" placeholder="Max °C" value="${escapeAttr(ch.maxAlarm)}" aria-label="Max Alarm Kanal ${ch.index + 1}" />
-            <button type="button" class="btn-clear-limits" title="Grenzwerte löschen">×</button>
-          </div>
-          <div class="ch-bottom">
-            <span>${ch.connected ? 'Fühler aktiv' : 'Kein Fühler'}</span>
-            <label>Offset
-              <input type="number" step="0.1" value="${escapeAttr(ch.offset)}" aria-label="Offset Kanal ${ch.index + 1}" />
-            </label>
+          <div class="ch-settings">
+            <div class="ch-mobile-meta">
+              <div class="ch-mobile-identity">
+                <input class="ch-name-input ch-mobile-name" type="text" aria-label="Name Kanal ${ch.index + 1} mobil" />
+                <input class="ch-color-input ch-mobile-color" type="color" aria-label="Farbe Kanal ${ch.index + 1} mobil" />
+              </div>
+              <div class="ch-mobile-status-row">
+                <span class="ch-mobile-status">Kein Fühler</span>
+                <span class="ch-mobile-rate">-- °C/h</span>
+              </div>
+            </div>
+            <div class="ch-controls-row">
+              <input class="ch-min-input" type="number" step="0.5" placeholder="Min °C" aria-label="Min Alarm Kanal ${ch.index + 1}" />
+              <input class="ch-max-input" type="number" step="0.5" placeholder="Max °C" aria-label="Max Alarm Kanal ${ch.index + 1}" />
+              <button type="button" class="btn-clear-limits" title="Grenzwerte löschen">×</button>
+              <label class="ch-offset-label">Offset °C
+                <input class="ch-offset-input" type="number" step="0.1" aria-label="Offset Kanal ${ch.index + 1}" />
+              </label>
+            </div>
           </div>
         `;
 
-          const nameInput = card.querySelector('.ch-name-input');
-          const colorInput = card.querySelector('.ch-color-input');
-          const [minInput, maxInput] = card.querySelectorAll('.ch-limits input');
-          const clearLimitsBtn = card.querySelector('.btn-clear-limits');
-          const offsetInput = card.querySelector('.ch-bottom input[type="number"]');
+          const refs = {
+            card,
+            mobileTitle: card.querySelector('.ch-mobile-title'),
+            desktopNameInput: card.querySelector('.ch-top .ch-name-input'),
+            desktopColorInput: card.querySelector('.ch-top .ch-color-input'),
+            desktopStatus: card.querySelector('.ch-status-pill'),
+            settingsToggle: card.querySelector('.ch-settings-toggle'),
+            tempEl: card.querySelector('.ch-temp'),
+            desktopRate: card.querySelector('.ch-main .ch-rate'),
+            minStat: card.querySelector('.stat-min'),
+            maxStat: card.querySelector('.stat-max'),
+            avgStat: card.querySelector('.stat-avg'),
+            mobileNameInput: card.querySelector('.ch-mobile-name'),
+            mobileColorInput: card.querySelector('.ch-mobile-color'),
+            mobileStatus: card.querySelector('.ch-mobile-status'),
+            mobileRate: card.querySelector('.ch-mobile-rate'),
+            minInput: card.querySelector('.ch-min-input'),
+            maxInput: card.querySelector('.ch-max-input'),
+            clearLimitsBtn: card.querySelector('.btn-clear-limits'),
+            offsetInput: card.querySelector('.ch-offset-input'),
+          };
 
-          nameInput.addEventListener('change', (e) => {
+          const onNameChange = (e) => {
             ch.name = e.target.value.trim() || `Kanal ${ch.index + 1}`;
             saveState();
-            renderLegend();
-          });
+            renderChannels();
+          };
+          refs.desktopNameInput.addEventListener('change', onNameChange);
+          refs.mobileNameInput.addEventListener('change', onNameChange);
 
-          colorInput.addEventListener('input', (e) => {
+          const onColorInput = (e) => {
             ch.color = e.target.value;
             card.style.setProperty('--ch-color', ch.color);
+            if (refs.desktopColorInput !== e.target) refs.desktopColorInput.value = ch.color;
+            if (refs.mobileColorInput !== e.target) refs.mobileColorInput.value = ch.color;
             renderLegend();
             drawChart();
+          };
+          const onColorChange = () => saveState();
+          refs.desktopColorInput.addEventListener('input', onColorInput);
+          refs.mobileColorInput.addEventListener('input', onColorInput);
+          refs.desktopColorInput.addEventListener('change', onColorChange);
+          refs.mobileColorInput.addEventListener('change', onColorChange);
+
+          refs.settingsToggle.addEventListener('click', () => {
+            ch.settingsOpen = !ch.settingsOpen;
+            renderChannels();
           });
 
-          colorInput.addEventListener('change', () => {
-            saveState();
-          });
-
-          minInput.addEventListener('change', (e) => {
+          refs.minInput.addEventListener('change', (e) => {
             ch.minAlarm = e.target.value;
             evaluateAlarms(ch, ch.latestTemp);
             saveState();
             renderChannels();
           });
 
-          maxInput.addEventListener('change', (e) => {
+          refs.maxInput.addEventListener('change', (e) => {
             ch.maxAlarm = e.target.value;
             evaluateAlarms(ch, ch.latestTemp);
             saveState();
             renderChannels();
           });
 
-          clearLimitsBtn.addEventListener('click', () => {
+          refs.clearLimitsBtn.addEventListener('click', () => {
             ch.minAlarm = '';
             ch.maxAlarm = '';
             ch.alarmActive = false;
@@ -1115,7 +1318,7 @@
             renderChannels();
           });
 
-          offsetInput.addEventListener('change', (e) => {
+          refs.offsetInput.addEventListener('change', (e) => {
             const val = parseFloat(e.target.value);
             ch.offset = Number.isNaN(val) ? 0 : val;
             ch.rawBuffer = [];
@@ -1129,6 +1332,51 @@
           });
 
           el.channelsGrid.appendChild(card);
+          channelCardRefs.push(refs);
+        });
+      }
+
+      function renderChannels() {
+        if (channelCardRefs.length !== state.channels.length) {
+          buildChannelCards();
+        }
+
+        state.channels.forEach((ch, idx) => {
+          const refs = channelCardRefs[idx];
+          const stats = computeChannelStats(ch.index);
+          const tempDisplay = ch.latestTemp !== null ? `${ch.latestTemp.toFixed(1)} °C` : '--.- °C';
+          const rateDisplay = stats.ratePerHour !== null ? `${stats.ratePerHour >= 0 ? '+' : ''}${stats.ratePerHour.toFixed(1)} °C/h` : '-- °C/h';
+          const statusText = ch.connected ? 'Fühler aktiv' : 'Kein Fühler';
+          const hasConfig = ch.minAlarm !== '' || ch.maxAlarm !== '' || Number(ch.offset) !== 0;
+
+          refs.card.className = `channel-card${ch.connected ? '' : ' disconnected'}${ch.alarmActive ? ' alarm' : ''}${ch.settingsOpen ? ' settings-open' : ''}`;
+          refs.card.style.setProperty('--ch-color', ch.color);
+
+          refs.mobileTitle.textContent = ch.name;
+          if (document.activeElement !== refs.desktopNameInput) refs.desktopNameInput.value = ch.name;
+          if (document.activeElement !== refs.mobileNameInput) refs.mobileNameInput.value = ch.name;
+          if (document.activeElement !== refs.desktopColorInput) refs.desktopColorInput.value = ch.color;
+          if (document.activeElement !== refs.mobileColorInput) refs.mobileColorInput.value = ch.color;
+
+          refs.desktopStatus.textContent = statusText;
+          refs.desktopStatus.classList.toggle('active', ch.connected);
+          refs.mobileStatus.textContent = statusText;
+
+          refs.settingsToggle.textContent = ch.settingsOpen ? 'Einstellungen ▴' : hasConfig ? 'Einstellungen • ▾' : 'Einstellungen ▾';
+          refs.settingsToggle.classList.toggle('has-config', hasConfig);
+          refs.settingsToggle.classList.toggle('active-toggle', Boolean(ch.settingsOpen));
+          refs.settingsToggle.setAttribute('aria-expanded', String(Boolean(ch.settingsOpen)));
+
+          refs.tempEl.textContent = tempDisplay;
+          refs.desktopRate.textContent = rateDisplay;
+          refs.mobileRate.textContent = rateDisplay;
+          refs.minStat.textContent = stats.min;
+          refs.maxStat.textContent = stats.max;
+          refs.avgStat.textContent = stats.avg;
+
+          if (document.activeElement !== refs.minInput) refs.minInput.value = ch.minAlarm ?? '';
+          if (document.activeElement !== refs.maxInput) refs.maxInput.value = ch.maxAlarm ?? '';
+          if (document.activeElement !== refs.offsetInput) refs.offsetInput.value = ch.offset ?? 0;
         });
 
         renderLegend();
@@ -1294,38 +1542,223 @@
         ctx.restore();
       }
 
-      function handleNotifyData(event) {
-        const dv = event.target.value;
-        if (!dv || dv.byteLength < 2) return;
+      function shortUuid(uuid) {
+        const s = String(uuid || '').toLowerCase();
+        if (s.length === 36 && s.startsWith('0000') && s.endsWith('-0000-1000-8000-00805f9b34fb')) {
+          return s.slice(4, 8);
+        }
+        return s;
+      }
 
-        const bytes = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
+      function formatHex(bytes) {
+        return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join(' ');
+      }
 
-        if (bytes.byteLength <= 6 && bytes[0] === 0x24) {
-          const mv = bytes[1] | (bytes[2] << 8);
-          if (mv > 0 && mv < 10000) {
-            const pct = Math.max(0, Math.min(100, Math.round(((mv - 2000) / 1000) * 100)));
-            state.batteryText = `Akku: ${(mv / 1000).toFixed(2)} V (~${pct}%)`;
-            el.batteryBadge.textContent = state.batteryText;
+      function isDisconnectedIbbqValue(u16, i16) {
+        return u16 === 0xffff || u16 === 0xfff6 || u16 === 0xfffe || u16 === 0x7fff || u16 >= 65500 || i16 < -500 || i16 >= 5000;
+      }
+
+      function buildCloudBbqPacket(op, p1 = 0, p2 = 0, tailMode = 'zero') {
+        const buf = new Uint8Array(8);
+        buf[0] = op & 0xff;
+        buf[1] = p1 & 0xff;
+        buf[2] = p2 & 0xff;
+        if (tailMode === 'mirror') {
+          buf[7] = op & 0xff;
+        } else if (tailMode === 'bang') {
+          buf[7] = 0x21;
+        } else if (tailMode === 'sum') {
+          buf[7] = (op + p1 + p2) & 0xff;
+        } else if (tailMode === 'xor') {
+          buf[7] = (op ^ p1 ^ p2) & 0xff;
+        }
+        return buf;
+      }
+
+      function decodeTempChannels(dv, bytes, uuidLabel = '') {
+        const pairCount = Math.min(6, Math.floor(dv.byteLength / 2));
+
+        // 0. CloudBBQ v2.1 auf fff5 (12B = 6x uint16/int16 in ganzen °C, z. B. 17 00 15 ... = 23 °C, 21 °C)
+        if (cloudBbqMode && uuidLabel === 'fff5' && pairCount >= 1) {
+          const vals = [];
+          let valid1 = 0;
+          let needsScale10 = false;
+          for (let i = 0; i < pairCount; i++) {
+            const u16 = dv.getUint16(i * 2, true);
+            const i16 = dv.getInt16(i * 2, true);
+            if (isDisconnectedIbbqValue(u16, i16) || u16 === 0x0fff || u16 === 0x03e8) {
+              vals.push(null);
+            } else if (i16 > 400 && i16 <= 5000) {
+              needsScale10 = true;
+              break;
+            } else if (i16 >= -50 && i16 <= 400) {
+              vals.push(i16);
+              valid1++;
+            } else {
+              vals.push(null);
+            }
+          }
+          if (!needsScale10 && valid1 > 0) {
+            return { temps: vals, validCount: valid1, format: 'cloudbbq-le16' };
           }
         }
 
-        if (dv.byteLength < 12) return;
+        // 1. Standard iBBQ: Little-Endian int16 / 10 (funktioniert für 1..6 Kanäle: 2..12+ Bytes)
+        if (pairCount >= 1) {
+          const leResults = [];
+          let validCount = 0;
+          let disconnectedCount = 0;
+
+          for (let i = 0; i < pairCount; i++) {
+            const u16 = dv.getUint16(i * 2, true);
+            const i16 = dv.getInt16(i * 2, true);
+            if (isDisconnectedIbbqValue(u16, i16)) {
+              leResults.push(null);
+              if (u16 === 0xffff || u16 === 0xfff6 || u16 === 0xfffe || u16 === 0x7fff || u16 >= 65500) {
+                disconnectedCount++;
+              }
+            } else {
+              leResults.push(i16 / 10);
+              validCount++;
+            }
+          }
+
+          if (validCount > 0 || (disconnectedCount === pairCount && pairCount >= 2)) {
+            return { temps: leResults, validCount, format: 'le16/10' };
+          }
+
+          // 2. Fallback: Big-Endian int16 / 10 (manche Klone)
+          const beResults = [];
+          let beValid = 0;
+          let beInvalid = 0;
+          for (let i = 0; i < pairCount; i++) {
+            const u16 = dv.getUint16(i * 2, false);
+            const i16 = dv.getInt16(i * 2, false);
+            if (u16 === 0xffff || u16 === 0xfff6 || u16 === 0xfffe || u16 === 0x7fff) {
+              beResults.push(null);
+            } else if (i16 >= -400 && i16 <= 5000) {
+              beResults.push(i16 / 10);
+              beValid++;
+            } else {
+              beResults.push(null);
+              beInvalid++;
+            }
+          }
+          if (beValid > 0 && beInvalid === 0) {
+            return { temps: beResults, validCount: beValid, format: 'be16/10' };
+          }
+        }
+
+        // 3. Fallback: ASCII-Temperaturliste (z. B. "24.5,25.1")
+        const isAscii = bytes.every((b) => b === 0x0a || b === 0x0d || b === 0x09 || (b >= 0x20 && b <= 0x7e));
+        if (isAscii) {
+          const text = new TextDecoder().decode(bytes);
+          const matches = text.match(/[-+]?\d+(?:\.\d+)?/g);
+          if (matches && matches.length >= 1 && matches.length <= 6) {
+            const nums = matches.map(Number).filter((n) => Number.isFinite(n) && n >= -40 && n <= 500);
+            if (nums.length > 0) {
+              return { temps: nums, validCount: nums.length, format: 'ascii' };
+            }
+          }
+        }
+
+        return null;
+      }
+
+      function processIncomingDataView(dv, uuidLabel, isRead = false) {
+        if (!dv || dv.byteLength < 1) return;
+
+        const bytes = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
+        const count = (notifyLogCounts.get(uuidLabel) || 0) + 1;
+        notifyLogCounts.set(uuidLabel, count);
+        if (count <= 12) {
+          logStatus(`${isRead ? 'READ' : 'RX'} ${uuidLabel} (${bytes.byteLength}B): ${formatHex(bytes)}`);
+        }
+
+        // Batterie-Antwort: Classic iBBQ (mV) oder CloudBBQ v2.1 (0x24 <pct> 00 ... auf fff1, 8B)
+        if (bytes[0] === 0x24 && bytes.byteLength >= 3 && bytes.byteLength <= 8 && (uuidLabel === 'fff1' || bytes.byteLength === 5 || uuidLabel !== 'fff4')) {
+          const mv = bytes[1] | (bytes[2] << 8);
+          if (mv >= 1000 && mv <= 10000) {
+            const pct = Math.max(0, Math.min(100, Math.round(((mv - 2000) / 1000) * 100)));
+            state.batteryText = `Akku: ${(mv / 1000).toFixed(2)} V (~${pct}%)`;
+            el.batteryBadge.textContent = state.batteryText;
+            cloudAckCount++;
+            if (cloudProbeMode && !cloudBbqTailMode) cloudBbqTailMode = cloudProbeMode;
+            return;
+          }
+          if (uuidLabel === 'fff1' && bytes.byteLength === 8 && bytes[2] === 0x00 && bytes[1] <= 100) {
+            state.batteryText = `Akku: ${bytes[1]}%`;
+            el.batteryBadge.textContent = state.batteryText;
+            cloudAckCount++;
+            if (cloudProbeMode && !cloudBbqTailMode) cloudBbqTailMode = cloudProbeMode;
+            return;
+          }
+        }
+
+        // Pairing-/Tasten-Antwort auf fff1 (z. B. 0x21 65 43 21 ...) nicht als Temperatur werten,
+        // sondern direkt danach die Stream-Aktivierung anstoßen.
+        if (uuidLabel === 'fff1' && bytes[0] === 0x21) {
+          if (!receivedTempData && !postPairInFlight) {
+            triggerPostPairStream(new Uint8Array(bytes));
+          }
+          return;
+        }
+
+        // CloudBBQ v2.1 Steuer-ACKs auf fff1 (8B: 0x22, 0x23, 0x24, 0x29) niemals als Temperatur auswerten
+        if (uuidLabel === 'fff1' && (cloudBbqMode || bytes.byteLength === 8) && (bytes[0] === 0x22 || bytes[0] === 0x23 || bytes[0] === 0x24 || bytes[0] === 0x29)) {
+          cloudAckCount++;
+          if (cloudProbeMode && !cloudBbqTailMode) {
+            cloudBbqTailMode = cloudProbeMode;
+            logStatus(`CloudBBQ-Protokoll bestätigt (Variante "${cloudBbqTailMode}", ACK ${formatHex(bytes)}).`);
+          }
+          return;
+        }
+
+        // Wenn bereits Live-Temperaturen auf einer anderen Characteristic eintreffen, fff1/fff3 nicht als Temperatur werten
+        if ((uuidLabel === 'fff1' || uuidLabel === 'fff3') && tempSourceUuid && tempSourceUuid !== uuidLabel) {
+          return;
+        }
+        // Kurze Steuer-/Handshake-Quittungen auf fff1 ignorieren
+        if (uuidLabel === 'fff1' && bytes.byteLength <= 6 && (bytes.byteLength % 2 === 1 || (bytes[1] === 0x00 && bytes[2] === 0x00))) {
+          return;
+        }
+
+        if (dv.byteLength < 2) return;
+
+        const decoded = decodeTempChannels(dv, bytes, uuidLabel);
+        if (!decoded) {
+          if (count <= 12) {
+            logStatus(`Unbekanntes Datenformat auf ${uuidLabel} (${bytes.byteLength}B): ${formatHex(bytes)}`);
+          }
+          return;
+        }
+
+        const isFirstTemp = !receivedTempData;
+        if (decoded.validCount > 0 || uuidLabel === 'fff4' || (cloudBbqMode && uuidLabel === 'fff5')) {
+          receivedTempData = true;
+          tempSourceUuid = uuidLabel;
+          if (streamFallbackTimer) {
+            clearTimeout(streamFallbackTimer);
+            streamFallbackTimer = null;
+          }
+          if (isFirstTemp) {
+            logStatus(`Temperaturstream aktiv über ${uuidLabel} (${bytes.byteLength}B, ${decoded.format}).`);
+          }
+        }
 
         const now = Date.now();
         for (let chIdx = 0; chIdx < 6; chIdx++) {
-          const offset = chIdx * 2;
-          if (offset + 1 >= dv.byteLength) break;
-          const raw = dv.getUint16(offset, true);
           const ch = state.channels[chIdx];
+          const val = chIdx < decoded.temps.length ? decoded.temps[chIdx] : null;
 
-          if (raw >= 65500) {
+          if (val === null || Number.isNaN(val)) {
             ch.connected = false;
             ch.latestRaw = null;
             ch.latestTemp = null;
             ch.alarmActive = false;
           } else {
             ch.connected = true;
-            ch.latestRaw = raw / 10;
+            ch.latestRaw = val;
             ch.latestTemp = computeSmoothedTemp(ch, ch.latestRaw);
             evaluateAlarms(ch, ch.latestTemp);
           }
@@ -1345,6 +1778,12 @@
 
         renderChannels();
         drawChart();
+      }
+
+      function handleNotifyData(event) {
+        const dv = event.target?.value;
+        const uuidLabel = shortUuid(event.target?.uuid);
+        processIncomingDataView(dv, uuidLabel, false);
       }
 
       /**
@@ -1396,7 +1835,7 @@
       }
 
       async function writeCommand(bytes, label = 'Kommando') {
-        if (!writeChar) throw new Error(`Schreib-Characteristic (0xfff5) nicht initialisiert (${label}).`);
+        if (!writeChar) throw new Error(`Schreib-Characteristic nicht initialisiert (${label}).`);
         await enqueueGattWrite(writeChar, bytes, label);
       }
 
@@ -1405,17 +1844,200 @@
           clearInterval(batteryTimer);
           batteryTimer = null;
         }
-        if (notifyChar) {
-          try {
-            notifyChar.removeEventListener('characteristicvaluechanged', handleNotifyData);
-          } catch (_) {}
-          notifyChar = null;
+        if (streamFallbackTimer) {
+          clearTimeout(streamFallbackTimer);
+          streamFallbackTimer = null;
         }
+        for (const ch of notifyChars) {
+          try {
+            ch.removeEventListener('characteristicvaluechanged', handleNotifyData);
+          } catch (_) {}
+        }
+        notifyChars = [];
+        activeNotifyCandidates = [];
         writeChar = null;
+        activeAuthChar = null;
+        activeWriteChars = [];
+        receivedTempData = false;
+        postPairInFlight = false;
+        tempSourceUuid = null;
+        cloudBbqMode = false;
+        cloudBbqTailMode = null;
+        cloudAckCount = 0;
+        cloudProbeMode = null;
+        notifyLogCounts.clear();
         gattQueue = Promise.resolve();
       }
 
-      async function connectBle() {
+      async function runCloudBbqInitSequence(targetChar, reason = 'Init') {
+        if (!targetChar || !bleDevice?.gatt?.connected) return false;
+        const modesToTry = cloudBbqTailMode ? [cloudBbqTailMode] : ['zero', 'mirror', 'bang', 'sum', 'xor'];
+
+        let confirmedMode = cloudBbqTailMode;
+        if (!confirmedMode) {
+          for (const mode of modesToTry) {
+            if (receivedTempData || cloudBbqTailMode || !bleDevice?.gatt?.connected) {
+              confirmedMode = cloudBbqTailMode || mode;
+              break;
+            }
+            cloudProbeMode = mode;
+            const ackBefore = cloudAckCount;
+            try {
+              await enqueueGattWrite(targetChar, buildCloudBbqPacket(0x23, 0x00, 0x05, mode), `CloudBBQ-${reason}-23 (${mode})`);
+              await sleep(220);
+            } catch (_) {}
+            if (cloudAckCount > ackBefore || cloudBbqTailMode || receivedTempData) {
+              confirmedMode = cloudBbqTailMode || mode;
+              cloudBbqTailMode = confirmedMode;
+              break;
+            }
+          }
+          cloudProbeMode = null;
+        }
+
+        const runFullForMode = async (mode, sendInitFirst) => {
+          if (!bleDevice?.gatt?.connected) return;
+          cloudProbeMode = cloudBbqTailMode ? null : mode;
+          try {
+            if (sendInitFirst) {
+              await enqueueGattWrite(targetChar, buildCloudBbqPacket(0x23, 0x00, 0x05, mode), `CloudBBQ-23 (${mode})`);
+              await sleep(60);
+            }
+            for (let ch = 1; ch <= 6; ch++) {
+              if (receivedTempData || !bleDevice?.gatt?.connected) break;
+              await enqueueGattWrite(targetChar, buildCloudBbqPacket(0x22, ch, 0x00, mode), `CloudBBQ-22-${ch} (${mode})`);
+              await sleep(50);
+            }
+            if (!receivedTempData && bleDevice?.gatt?.connected) {
+              await enqueueGattWrite(targetChar, buildCloudBbqPacket(0x24, 0x00, 0x00, mode), `CloudBBQ-24 (${mode})`);
+              await sleep(280);
+            }
+            if (bleDevice?.gatt?.connected) {
+              await enqueueGattWrite(targetChar, buildCloudBbqPacket(0x29, 0x02, 0x00, mode), `CloudBBQ-29 (${mode})`);
+              await sleep(60);
+              await enqueueGattWrite(targetChar, buildCloudBbqPacket(0x24, 0x00, 0x00, mode), `CloudBBQ-24b (${mode})`);
+            }
+          } catch (err) {
+            logStatus(`CloudBBQ-${reason} (${mode}) Hinweis: ${formatBleError(err)}`);
+          } finally {
+            cloudProbeMode = null;
+          }
+        };
+
+        if (confirmedMode) {
+          await runFullForMode(confirmedMode, reason !== 'Init');
+          await sleep(300);
+          return receivedTempData;
+        }
+
+        // Falls 23 00 05 allein nicht quittiert wurde, Komplettsequenz für die beiden häufigsten Trailer testen
+        for (const mode of ['zero', 'mirror']) {
+          if (receivedTempData || !bleDevice?.gatt?.connected) break;
+          await runFullForMode(mode, true);
+          await sleep(350);
+          if (cloudAckCount > 0 || receivedTempData) {
+            cloudBbqTailMode = cloudBbqTailMode || mode;
+            break;
+          }
+        }
+        return receivedTempData;
+      }
+
+      async function triggerPostPairStream(pairPacketBytes) {
+        if (postPairInFlight || receivedTempData || !bleDevice?.gatt?.connected) return;
+        postPairInFlight = true;
+        try {
+          logStatus(`Pairing-/Tasten-Signal auf fff1 empfangen (${formatHex(pairPacketBytes)}) – starte Temperaturstream…`);
+          await sleep(80);
+
+          for (const ch of activeNotifyCandidates) {
+            if (!notifyChars.includes(ch) && bleDevice?.gatt?.connected) {
+              try {
+                ch.removeEventListener('characteristicvaluechanged', handleNotifyData);
+                ch.addEventListener('characteristicvaluechanged', handleNotifyData);
+                await ch.startNotifications();
+                notifyChars.push(ch);
+                logStatus(`Notify nachträglich aktiv auf ${shortUuid(ch.uuid)}`);
+              } catch (_) {}
+            }
+          }
+
+          if (cloudBbqMode && writeChar) {
+            await runCloudBbqInitSequence(writeChar, 'PostPair');
+            if (receivedTempData || !bleDevice?.gatt?.connected) return;
+          }
+
+          const targets = activeWriteChars.length ? activeWriteChars : [writeChar, activeAuthChar].filter(Boolean);
+          const sendSafe = async (ch, payload, label) => {
+            if (receivedTempData || !bleDevice?.gatt?.connected || !ch) return;
+            try {
+              await enqueueGattWrite(ch, payload, label);
+              await sleep(70);
+            } catch (_) {}
+          };
+
+          // 1. Standard-Stream-Befehle nach Pairing auf Haupt-Write (fff4) und Alternativ-Write (fff2)
+          for (const wc of targets) {
+            if (pairPacketBytes?.byteLength) {
+              await sendSafe(wc, pairPacketBytes, `PostPair-Echo (${shortUuid(wc.uuid)})`);
+            }
+            await sendSafe(wc, CMD_UNIT_CELSIUS, `PostPair-Celsius (${shortUuid(wc.uuid)})`);
+            await sendSafe(wc, CMD_ENABLE_STREAM, `PostPair-Stream 0b01 (${shortUuid(wc.uuid)})`);
+            await sendSafe(wc, CMD_BATTERY, `PostPair-Battery (${shortUuid(wc.uuid)})`);
+          }
+          await sleep(350);
+          if (receivedTempData || !bleDevice?.gatt?.connected) return;
+
+          // 2. Alternatives Stream-Kommando 0x0a 0x01
+          for (const wc of targets) {
+            await sendSafe(wc, CMD_ENABLE_STREAM_ALT, `PostPair-Stream 0a01 (${shortUuid(wc.uuid)})`);
+          }
+          await sleep(350);
+          if (receivedTempData || !bleDevice?.gatt?.connected) return;
+
+          // 3. Standard-Handshake nach Tastenbestätigung testen
+          for (const wc of targets) {
+            await sendSafe(wc, HANDSHAKE_BYTES, `PostPair-Auth (${shortUuid(wc.uuid)})`);
+            await sendSafe(wc, CMD_UNIT_CELSIUS, `PostPair-Celsius2 (${shortUuid(wc.uuid)})`);
+            await sendSafe(wc, CMD_ENABLE_STREAM, `PostPair-Stream2 (${shortUuid(wc.uuid)})`);
+            await sendSafe(wc, CMD_ENABLE_STREAM_ALT, `PostPair-Stream2Alt (${shortUuid(wc.uuid)})`);
+          }
+          await sleep(350);
+
+          if (!receivedTempData && bleDevice?.gatt?.connected) {
+            logStatus('Stream-Aktivierung nach Tastendruck abgeschlossen; warte auf Temperaturpakete…');
+          }
+        } finally {
+          postPairInFlight = false;
+        }
+      }
+
+      function getSavedDevice() {
+        try {
+          const raw = localStorage.getItem(LAST_DEVICE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return parsed && (parsed.id || parsed.name) ? parsed : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveLastDevice(dev) {
+        if (!dev) return;
+        try {
+          localStorage.setItem(LAST_DEVICE_KEY, JSON.stringify({ id: dev.id || '', name: dev.name || '' }));
+        } catch (_) {}
+        updateConnectButtonUi();
+      }
+
+      function updateConnectButtonUi() {
+        const saved = getSavedDevice();
+        el.btnConnect.textContent = saved?.name ? `Verbinden (${saved.name})` : 'Bluetooth verbinden';
+        el.btnSwitchDevice.hidden = !saved;
+      }
+
+      async function connectBle(forcePicker = false) {
         if (isConnecting) return;
         unlockAudio();
         const p = detectPlatform();
@@ -1436,15 +2058,72 @@
           }
 
           el.btnConnect.disabled = true;
+          el.btnSwitchDevice.disabled = true;
           setBleBadge('warn', 'Suche Gerät…');
-          logStatus('Öffne Bluetooth-Geräteauswahl (alle BLE-Geräte mit iBBQ-Service)…');
 
-          const selectedDevice = await navigator.bluetooth.requestDevice({
-            acceptAllDevices: true,
-            optionalServices: [IBBQ_SERVICE_UUID, IBBQ_OPT_SERVICE_UUID, 0xfff0, 0xfff1],
-          });
+          if (!forcePicker) {
+            if (bleDevice) {
+              logStatus(`Verbinde erneut mit bekanntem Gerät "${bleDevice.name || 'Unbenannt'}"…`);
+              try {
+                await attachGattWithRetries(2);
+                return;
+              } catch (_) {
+                logStatus('Direktverbindung fehlgeschlagen – prüfe Gerätezugriff…');
+              }
+            } else if (typeof navigator.bluetooth.getDevices === 'function') {
+              const saved = getSavedDevice();
+              if (saved) {
+                try {
+                  const granted = await navigator.bluetooth.getDevices();
+                  const matched = granted.find((d) => saved.id && d.id === saved.id) || granted.find((d) => saved.name && d.name === saved.name);
+                  if (matched) {
+                    logStatus(`Bekanntes Gerät gefunden: "${matched.name || saved.name || 'BBQ'}" – verbinde direkt…`);
+                    if (bleDevice && bleDevice !== matched) {
+                      try {
+                        bleDevice.removeEventListener('gattserverdisconnected', onDisconnected);
+                      } catch (_) {}
+                    }
+                    bleDevice = matched;
+                    bleDevice.removeEventListener('gattserverdisconnected', onDisconnected);
+                    bleDevice.addEventListener('gattserverdisconnected', onDisconnected);
+                    await attachGattWithRetries(1);
+                    return;
+                  }
+                } catch (_) {
+                  logStatus('Direktverbindung zum gespeicherten Gerät nicht aktiv – öffne Auswahl…');
+                }
+              }
+            }
+          }
+
+          const saved = !forcePicker ? getSavedDevice() : null;
+          let requestOptions;
+          if (saved?.name) {
+            logStatus(`Öffne gefilterte Bluetooth-Auswahl für "${saved.name}"…`);
+            requestOptions = {
+              filters: [{ name: saved.name }],
+              optionalServices: BLE_OPTIONAL_SERVICES,
+            };
+          } else {
+            logStatus('Öffne Bluetooth-Geräteauswahl (alle BLE-Geräte)…');
+            requestOptions = {
+              acceptAllDevices: true,
+              optionalServices: BLE_OPTIONAL_SERVICES,
+            };
+          }
+
+          let selectedDevice;
+          try {
+            selectedDevice = await navigator.bluetooth.requestDevice(requestOptions);
+          } catch (reqErr) {
+            if (reqErr?.name === 'SecurityError' && !forcePicker && getSavedDevice()) {
+              throw new Error('Zeitlimit für automatische Auswahl überschritten – bitte erneut auf Verbinden klicken.');
+            }
+            throw reqErr;
+          }
 
           logStatus(`Gerät gewählt: "${selectedDevice.name || 'Unbenannt'}" (ID: ${selectedDevice.id})`);
+          saveLastDevice(selectedDevice);
 
           if (bleDevice && bleDevice !== selectedDevice) {
             try {
@@ -1459,6 +2138,7 @@
           await attachGattWithRetries(3);
         } catch (err) {
           el.btnConnect.disabled = false;
+          el.btnSwitchDevice.disabled = false;
           el.btnDisconnect.disabled = true;
           setBleBadge('err', 'Verbindung fehlgeschlagen');
           logStatus(formatBleError(err), true, err);
@@ -1622,61 +2302,241 @@
           bleServer = bleDevice.gatt;
         }
 
-        const service = await bleServer.getPrimaryService(IBBQ_SERVICE_UUID);
-        const chars = await service.getCharacteristics();
-
-        const notifyCandidates = chars.filter((c) => c.properties?.notify || c.properties?.indicate);
-        const writeCandidates = chars.filter((c) => c.properties?.write || c.properties?.writeWithoutResponse);
-
-        if (!notifyCandidates.length || !writeCandidates.length) {
-          throw new Error('Keine passende Notify- oder Write-Characteristic in 0xfff0 gefunden.');
+        let services = [];
+        try {
+          services = await bleServer.getPrimaryServices();
+        } catch (_) {
+          const primary = await bleServer.getPrimaryService(IBBQ_SERVICE_UUID);
+          services = [primary];
         }
 
-        // 1. Optionaler Auth-Handshake auf 0xfff2, falls vorhanden und schreibbar
-        try {
-          const authChar = chars.find((c) => c.uuid.includes('fff2') && (c.properties?.write || c.properties?.writeWithoutResponse));
+        const serviceCharsMap = new Map();
+        for (const svc of services) {
+          const sId = shortUuid(svc.uuid);
+          logStatus(`Service: ${sId}`);
+          try {
+            const svcChars = await svc.getCharacteristics();
+            serviceCharsMap.set(sId, svcChars);
+            for (const ch of svcChars) {
+              const p = ch.properties || {};
+              const flags = [p.read ? 'R' : '', p.write ? 'W' : '', p.writeWithoutResponse ? 'WNR' : '', p.notify ? 'N' : '', p.indicate ? 'I' : ''].filter(Boolean).join(',');
+              logStatus(`  └─ ${shortUuid(ch.uuid)} [${flags}]`);
+            }
+          } catch (chErr) {
+            logStatus(`  └─ Char-Scan fehlgeschlagen (${sId}): ${chErr.message}`);
+          }
+        }
+
+        const primaryChars = serviceCharsMap.get('fff0') || serviceCharsMap.get('fff1') || serviceCharsMap.get('ffe0') || Array.from(serviceCharsMap.values()).find((list) => list.some((c) => c.properties?.notify || c.properties?.indicate)) || [];
+
+        if (!primaryChars.length) {
+          throw new Error('Keine GATT-Characteristics im iBBQ-Service gefunden.');
+        }
+
+        const fff4Char = primaryChars.find((c) => shortUuid(c.uuid) === 'fff4') || null;
+        const fff5Char = primaryChars.find((c) => shortUuid(c.uuid) === 'fff5') || null;
+        cloudBbqMode = Boolean(fff4Char && (fff4Char.properties?.write || fff4Char.properties?.writeWithoutResponse) && !fff4Char.properties?.notify && fff5Char && (fff5Char.properties?.notify || fff5Char.properties?.indicate));
+
+        const notifyCandidates = primaryChars
+          .filter((c) => c.properties?.notify || c.properties?.indicate)
+          .sort((a, b) => {
+            const order = cloudBbqMode ? { fff5: 0, fff1: 1, fff3: 2, fff4: 3 } : { fff4: 0, fff5: 1, fff1: 2, fff3: 3 };
+            const ra = order[shortUuid(a.uuid)] ?? 4;
+            const rb = order[shortUuid(b.uuid)] ?? 4;
+            return ra - rb;
+          });
+        activeNotifyCandidates = notifyCandidates;
+
+        const writeCandidates = primaryChars.filter((c) => c.properties?.write || c.properties?.writeWithoutResponse);
+
+        if (!notifyCandidates.length) {
+          throw new Error('Keine Notify-Characteristic im Service gefunden.');
+        }
+
+        // 1. Zuerst ALLE Notify/Indicate-Characteristics abonnieren (mit kurzem Retry bei Timing-Fehlern)
+        for (const ch of notifyCandidates) {
+          let subscribed = false;
+          let lastNotifyErr = null;
+          for (let tryIdx = 0; tryIdx < 2 && !subscribed; tryIdx++) {
+            try {
+              if (tryIdx > 0) await sleep(150);
+              ch.removeEventListener('characteristicvaluechanged', handleNotifyData);
+              ch.addEventListener('characteristicvaluechanged', handleNotifyData);
+              await ch.startNotifications();
+              notifyChars.push(ch);
+              subscribed = true;
+              logStatus(`Notify aktiv auf ${shortUuid(ch.uuid)}`);
+            } catch (nErr) {
+              lastNotifyErr = nErr;
+            }
+          }
+          if (!subscribed) {
+            logStatus(`Notify fehlgeschlagen auf ${shortUuid(ch.uuid)}: ${formatBleError(lastNotifyErr)}`);
+          }
+          await sleep(40);
+        }
+
+        if (!notifyChars.length) {
+          throw new Error('Keine Notify-Characteristic konnte aktiviert werden.');
+        }
+
+        await sleep(80);
+
+        // 2. Steuer-Characteristics zuordnen
+        const authChar = writeCandidates.find((c) => shortUuid(c.uuid) === 'fff2') || null;
+        activeAuthChar = authChar;
+        writeChar = (cloudBbqMode ? fff4Char : null) || writeCandidates.find((c) => shortUuid(c.uuid) === 'fff5') || writeCandidates.find((c) => shortUuid(c.uuid) !== 'fff2') || writeCandidates[0] || null;
+        activeWriteChars = writeCandidates.slice().sort((a, b) => (a === writeChar ? -1 : b === writeChar ? 1 : 0));
+
+        if (cloudBbqMode && writeChar) {
+          logStatus(`CloudBBQ-Modus aktiv (Write auf ${shortUuid(writeChar.uuid)}, Stream auf fff5) – sende Init-Sequenz…`);
+          await runCloudBbqInitSequence(writeChar, 'Init');
+        } else {
           if (authChar) {
-            await enqueueGattWrite(authChar, HANDSHAKE_BYTES, `Auth-Handshake (${authChar.uuid.slice(4, 8)})`);
+            try {
+              await enqueueGattWrite(authChar, HANDSHAKE_BYTES, `Auth-Handshake (${shortUuid(authChar.uuid)})`);
+              await sleep(120);
+            } catch (authErr) {
+              logStatus(`Hinweis Auth ${shortUuid(authChar.uuid)}: ${formatBleError(authErr)}`);
+            }
           }
-        } catch (authErr) {
-          logStatus(`Hinweis Auth 0xfff2 übersprungen: ${formatBleError(authErr)}`);
-        }
 
-        // 2. Notify-Characteristic aktivieren (bei deinem Gerät z. B. 0000fff1)
-        notifyChar = notifyCandidates[0];
-        notifyChar.addEventListener('characteristicvaluechanged', handleNotifyData);
-        await notifyChar.startNotifications();
-        logStatus(`Notify aktiv auf ${notifyChar.uuid.slice(4, 8)}`);
+          if (writeChar) {
+            logStatus(`Write aktiv auf ${shortUuid(writeChar.uuid)}`);
+            try {
+              await writeCommand(CMD_UNIT_CELSIUS, 'Einheit Celsius');
+              await sleep(50);
+            } catch (e) {
+              logStatus(`Hinweis Einheit: ${formatBleError(e)}`);
+            }
 
-        // 3. Write-Characteristic zuweisen (bei deinem Gerät z. B. 0000fff2 oder 0000fff4)
-        writeChar = writeCandidates[0];
-        logStatus(`Write aktiv auf ${writeChar.uuid.slice(4, 8)}`);
+            try {
+              await writeCommand(CMD_ENABLE_STREAM, 'Echtzeit-Stream');
+              await sleep(50);
+            } catch (e) {
+              logStatus(`Hinweis Stream: ${formatBleError(e)}`);
+            }
 
-        try {
-          await writeCommand(CMD_UNIT_CELSIUS, 'Einheit Celsius');
-        } catch (e) {
-          logStatus(`Hinweis Einheit: ${formatBleError(e)}`);
-        }
-
-        try {
-          await writeCommand(CMD_ENABLE_STREAM, 'Echtzeit-Stream');
-        } catch (e) {
-          logStatus(`Hinweis Stream: ${formatBleError(e)}`);
-        }
-
-        try {
-          await writeCommand(CMD_BATTERY, 'Batterieabfrage');
-        } catch (batErr) {
-          logStatus(`Batterieabfrage nicht unterstützt: ${batErr.message}`);
-        }
-
-        batteryTimer = setInterval(() => {
-          if (writeChar && bleDevice?.gatt?.connected) {
-            writeCommand(CMD_BATTERY, 'Batterie-Polling').catch(() => {});
+            try {
+              await writeCommand(CMD_BATTERY, 'Batterieabfrage');
+            } catch (batErr) {
+              logStatus(`Batterieabfrage nicht unterstützt: ${batErr.message}`);
+            }
           }
-        }, 60000);
+        }
+
+        // Standard-Batterieservice (0x180f) als Fallback prüfen
+        const stdBatChars = serviceCharsMap.get('180f') || [];
+        const stdBatLevel = stdBatChars.find((c) => shortUuid(c.uuid) === '2a19' && c.properties?.read);
+        if (stdBatLevel) {
+          try {
+            const batDv = await stdBatLevel.readValue();
+            if (batDv.byteLength >= 1 && state.batteryText === '--') {
+              state.batteryText = `Akku: ${batDv.getUint8(0)}%`;
+              el.batteryBadge.textContent = state.batteryText;
+            }
+          } catch (_) {}
+        }
+
+        batteryTimer = setInterval(
+          () => {
+            if (writeChar && bleDevice?.gatt?.connected) {
+              const pollCmd = cloudBbqMode ? buildCloudBbqPacket(0x24, 0x00, 0x00, cloudBbqTailMode || 'zero') : CMD_BATTERY;
+              writeCommand(pollCmd, 'Batterie-/Keepalive-Polling').catch(() => {});
+            }
+          },
+          cloudBbqMode ? 25000 : 60000,
+        );
+
+        // Falls noch keine Temperaturen kamen, Fallback-Varianten systematisch durchprobieren
+        streamFallbackTimer = setTimeout(async () => {
+          if (receivedTempData || postPairInFlight || !bleDevice?.gatt?.connected) return;
+          logStatus('Noch keine Temperaturdaten – teste erweiterte Varianten…');
+
+          const tryWrite = async (targetChar, payload, label) => {
+            if (receivedTempData || postPairInFlight || !bleDevice?.gatt?.connected) return false;
+            try {
+              await enqueueGattWrite(targetChar, payload, label);
+              await sleep(90);
+              return true;
+            } catch (err) {
+              logStatus(`Probe ${label} fehlgeschlagen: ${formatBleError(err)}`);
+              return false;
+            }
+          };
+
+          if (cloudBbqMode && !cloudBbqTailMode) {
+            for (const mode of ['bang', 'sum', 'xor']) {
+              if (receivedTempData || postPairInFlight || !bleDevice?.gatt?.connected) break;
+              await tryWrite(writeChar, buildCloudBbqPacket(0x23, 0x00, 0x05, mode), `CloudBBQ-Fallback-23 (${mode})`);
+              for (let ch = 1; ch <= 6; ch++) {
+                await tryWrite(writeChar, buildCloudBbqPacket(0x22, ch, 0x00, mode), `CloudBBQ-Fallback-22-${ch}`);
+              }
+              await tryWrite(writeChar, buildCloudBbqPacket(0x24, 0x00, 0x00, mode), `CloudBBQ-Fallback-24 (${mode})`);
+              await sleep(250);
+              if (cloudAckCount > 0 || receivedTempData) {
+                cloudBbqTailMode = cloudBbqTailMode || mode;
+                break;
+              }
+            }
+            if (receivedTempData || postPairInFlight || !bleDevice?.gatt?.connected) return;
+          }
+
+          // 1. Alternatives Stream-Kommando (0x0a 0x01) auf allen Write-Characteristics
+          for (const wc of activeWriteChars) {
+            await tryWrite(wc, CMD_ENABLE_STREAM_ALT, `Stream-Alt 0a01 (${shortUuid(wc.uuid)})`);
+          }
+          await sleep(250);
+          if (receivedTempData || postPairInFlight || !bleDevice?.gatt?.connected) return;
+
+          // 2. Getauschte Rollen (Auth auf non-fff2 / fff4, Kommandos auf fff2)
+          for (const wc of activeWriteChars) {
+            if (wc === authChar) continue;
+            await tryWrite(wc, HANDSHAKE_BYTES, `Swapped-Auth (${shortUuid(wc.uuid)})`);
+            await sleep(80);
+          }
+          for (const wc of activeWriteChars) {
+            await tryWrite(wc, CMD_UNIT_CELSIUS, `Swapped-Celsius (${shortUuid(wc.uuid)})`);
+            await tryWrite(wc, CMD_ENABLE_STREAM, `Swapped-Stream 0b01 (${shortUuid(wc.uuid)})`);
+            await tryWrite(wc, CMD_ENABLE_STREAM_ALT, `Swapped-Stream 0a01 (${shortUuid(wc.uuid)})`);
+            await tryWrite(wc, CMD_BATTERY, `Swapped-Battery (${shortUuid(wc.uuid)})`);
+          }
+          await sleep(250);
+          if (receivedTempData || postPairInFlight || !bleDevice?.gatt?.connected) return;
+
+          // 3. ToGrill / Alt-Wake-Kommandos + Read-Characteristics abfragen
+          for (const wc of activeWriteChars) {
+            await tryWrite(wc, CMD_BATTERY_ALT, `Alt-Wake 0823 (${shortUuid(wc.uuid)})`);
+            await tryWrite(wc, CMD_TOGRILL_1, `ToGrill-Init1 (${shortUuid(wc.uuid)})`);
+            await tryWrite(wc, CMD_TOGRILL_2, `ToGrill-Init2 (${shortUuid(wc.uuid)})`);
+          }
+
+          for (const rdChar of primaryChars) {
+            if (rdChar.properties?.read) {
+              try {
+                const dv = await rdChar.readValue();
+                processIncomingDataView(dv, shortUuid(rdChar.uuid), true);
+              } catch (_) {}
+            }
+          }
+          await sleep(200);
+          if (receivedTempData || postPairInFlight || !bleDevice?.gatt?.connected) return;
+
+          // 4. Handpair-Key (01 01 01 01) zuletzt senden, damit das Gerät auf einen kurzen Tastendruck warten kann
+          for (const wc of activeWriteChars) {
+            await tryWrite(wc, HANDPAIR_BYTES, `Handpair-Auth (${shortUuid(wc.uuid)})`);
+            await sleep(60);
+            await tryWrite(wc, CMD_ENABLE_STREAM, `Handpair-0b01 (${shortUuid(wc.uuid)})`);
+            await tryWrite(wc, CMD_ENABLE_STREAM_ALT, `Handpair-0a01 (${shortUuid(wc.uuid)})`);
+          }
+
+          if (!receivedTempData && bleDevice?.gatt?.connected) {
+            logStatus('Fallback-Sequenz abgeschlossen (falls nötig, ON/OFF am Gerät kurz antippen).');
+          }
+        }, 1800);
 
         el.btnConnect.disabled = true;
+        el.btnSwitchDevice.disabled = true;
         el.btnDisconnect.disabled = false;
         setBleBadge('ok', `Verbunden: ${bleDevice.name || 'iBBQ'}`);
         logStatus(`GATT aktiv mit ${bleDevice.name || 'iBBQ-Gerät'}.`);
@@ -1688,6 +2548,7 @@
         if (reconnectAttempts >= MAX_RECONNECT_ATTEMPTS) {
           setBleBadge('err', 'Reconnect abgebrochen');
           el.btnConnect.disabled = false;
+          el.btnSwitchDevice.disabled = false;
           el.btnDisconnect.disabled = true;
           logStatus(`Wiederverbindung nach ${MAX_RECONNECT_ATTEMPTS} Versuchen aufgegeben.`, true);
           return;
@@ -1718,6 +2579,7 @@
 
         if (manualDisconnect) {
           el.btnConnect.disabled = false;
+          el.btnSwitchDevice.disabled = false;
           el.btnDisconnect.disabled = true;
           setBleBadge('', 'Getrennt');
           logStatus('Bluetooth-Verbindung getrennt.');
@@ -1740,6 +2602,7 @@
           } catch (_) {}
         }
         el.btnConnect.disabled = false;
+        el.btnSwitchDevice.disabled = false;
         el.btnDisconnect.disabled = true;
         setBleBadge('', 'Getrennt');
         logStatus('Bluetooth-Verbindung manuell getrennt.');
@@ -1994,7 +2857,8 @@
       }
 
       function bindEvents() {
-        el.btnConnect.addEventListener('click', connectBle);
+        el.btnConnect.addEventListener('click', () => connectBle(false));
+        el.btnSwitchDevice.addEventListener('click', () => connectBle(true));
         el.btnDisconnect.addEventListener('click', disconnectBle);
 
         el.btnPause.addEventListener('click', () => {
@@ -2095,6 +2959,7 @@
       el.btnSound.textContent = state.soundEnabled ? 'Ton: An' : 'Ton: Aus';
 
       bindEvents();
+      updateConnectButtonUi();
       updateOfflineBadge();
       renderChannels();
       renderSessions();
